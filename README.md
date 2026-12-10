@@ -4,7 +4,7 @@ I work on firmware, TEEs, embedded Linux and silicon bring-up on ARM and RISC-V.
 
 ## Now: the Rockchip RK3576, from firmware to Windows and Linux
 
-- [edk2-rk3576](https://github.com/gahingwoo/edk2-rk3576): UEFI firmware for the JLCLab (LCKFB) TaishanPi 3M, ArmSoM CM5-IO and Radxa ROCK 4D. It boots Linux on all three, Windows 11 and Windows 10 on the TaishanPi 3M and CM5-IO, and Windows 11 on the ROCK 4D. The current release is [0.6.1](https://github.com/gahingwoo/edk2-rk3576/releases/tag/0.6.1).
+- [edk2-rk3576](https://github.com/gahingwoo/edk2-rk3576): UEFI firmware for the JLCLab (LCKFB) TaishanPi 3M, ArmSoM CM5-IO and Radxa ROCK 4D. It boots Linux on all three, Windows 11 and Windows 10 on the TaishanPi 3M and CM5-IO, and Windows 11 on the ROCK 4D. The current release is [0.6.2](https://github.com/gahingwoo/edk2-rk3576/releases/tag/0.6.2).
 - [wddm-mali-g52](https://github.com/gahingwoo/wddm-mali-g52): a WDDM 2.0 driver for the Mali-G52, with Mesa Panfrost as the user-mode driver. Direct3D 11 up to feature level 10_1, and OpenGL 3.1.
 - [woa-rk3576-npu](https://github.com/gahingwoo/woa-rk3576-npu): a Windows driver for the NPU. Llama 3.2 1B decodes at about 16 tokens a second, 89% of the same model on Linux.
 - [woa-rk3576](https://github.com/gahingwoo/woa-rk3576): Windows 10 and 11 drivers (eMMC, SD, NVMe, USB, Ethernet, Wi-Fi, Bluetooth, audio, GPIO, video decoder) and a WinPE installer.
@@ -26,12 +26,15 @@ Merged:
 In review:
 
 - RK3576 NPU support for the rocket driver, now at v18 (8 patches). Reviewed-by tags from Heiko Stuebner, Krzysztof Kozlowski, Daniel Drake and Igor Paunovic, an Acked-by from Conor Dooley, and a Tested-by from Sidong Yang on RK3588.
+- Armbian, for the JLCLab (LCKFB) TaishanPi 4M (RK3588): its edge kernel and board files ([build #11796](https://github.com/armbian/build/pull/11796)), device tree fixes ([linux-rockchip #641](https://github.com/armbian/linux-rockchip/pull/641)), and USB-C DisplayPort alt mode for the RK3588 and RK3576 on the 7.3 edge kernel ([build #11795](https://github.com/armbian/build/pull/11795)). Open.
 - [OP-TEE #7841](https://github.com/OP-TEE/optee_os/pull/7841): OTP-based hardware unique key and the RK3576 hardware random number generator. Open.
 
 ## Other projects
 
 Firmware and security:
 
+- [sbc-uefi](https://github.com/gahingwoo/sbc-uefi): an index of my UEFI ports by board, with status and downloads.
+- [edk2-extras](https://github.com/gahingwoo/edk2-extras): board-independent EDK2 modules (on-screen keyboard, Simplified Chinese font, touch input), being split out of edk2-rk3576.
 - [bl32-rk3576](https://github.com/gahingwoo/bl32-rk3576): the OP-TEE platform port for the RK3576.
 - [rp2350-tz-tee](https://github.com/gahingwoo/rp2350-tz-tee): a minimal TrustZone-M example on the RP2350's Cortex-M33, and a PMP example on its Hazard3 RISC-V cores, both checked on hardware over SWD.
 
