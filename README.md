@@ -4,7 +4,7 @@ I make Rockchip boards run mainline Linux and Windows: the UEFI firmware, the dr
 
 Three things to look at first:
 
-- **Windows on Arm for Rockchip boards**: my firmware and drivers install Windows 11 on three RK3576 boards and the RK3566 TaishanPi 1M, with a GPU driver of my own ([evidence](https://gahingwoo.com/evidence/#windows-on-arm)).
+- **Windows on Arm for Rockchip boards**: my firmware and drivers install Windows 11 on three RK3576 boards and the RK3566 TaishanPi 1M, with a GPU driver of my own; the RK3588 TaishanPi 4M is work in progress ([evidence](https://gahingwoo.com/evidence/#windows-on-arm)).
 - **Mainline Linux**: nine commits in mainline since v7.3-rc1, and Armbian board maintainer for the ArmSoM CM5-IO and the TaishanPi 3M ([evidence](https://gahingwoo.com/evidence/#mainline-linux)).
 - **The RK3576 NPU**: brought up on the mainline rocket driver; PATCH v18 in review, three fixes in v7.4-rc4 ([evidence](https://gahingwoo.com/evidence/#npu-series)).
 
@@ -12,7 +12,7 @@ Three things to look at first:
 
 - [edk2-rk3576](https://github.com/gahingwoo/edk2-rk3576): UEFI firmware for the JLCLab (LCKFB) TaishanPi 3M, ArmSoM CM5-IO and Radxa ROCK 4D. It boots Linux on all three, Windows 11 and Windows 10 on the TaishanPi 3M and CM5-IO, and Windows 11 on the ROCK 4D. The current release is [0.6.2](https://github.com/gahingwoo/edk2-rk3576/releases/tag/0.6.2). The TaishanPi 1M (RK3566) runs Windows 11 on my [quartz64_uefi](https://github.com/gahingwoo/quartz64_uefi) build ([how](https://github.com/gahingwoo/woa-rockchip/blob/main/docs/boards/tspi1m-windows.md)).
 - [woa-rockchip](https://github.com/gahingwoo/woa-rockchip): Windows 10 and 11 drivers (eMMC, SD, NVMe, USB, Ethernet, Wi-Fi, Bluetooth, audio, GPIO, video decoder) and a WinPE installer.
-- [wddm-mali](https://github.com/gahingwoo/wddm-mali): a WDDM 2.0 driver for the Mali-G52 in the RK3576 and the RK3566 (TaishanPi 1M), with Mesa Panfrost as the user-mode driver. Direct3D 11 up to feature level 10_1, and OpenGL 3.1. Work in progress on the RK3588 Mali-G610 (TaishanPi 4M, Windows 11 26H2): FurMark first ran on 18 December 2026, with GPU resets still being fixed.
+- [wddm-mali](https://github.com/gahingwoo/wddm-mali): a WDDM 2.0 GPU driver for the RK3576 and RK3566 (Mali-G52) and the RK3588 (Mali-G610, work in progress), with Mesa Panfrost as the user-mode driver. Direct3D 11 up to feature level 10_1, OpenGL 3.1, and hardware video decode in Edge and Chrome on the RK3576 and RK3588. On the RK3588 (TaishanPi 4M, Windows 11 26H2) FurMark runs without GPU resets, about 3.3 times the RK3576's score. Issues and pull requests for other RK3588 boards are welcome.
 - [woa-rockchip-npu](https://github.com/gahingwoo/woa-rockchip-npu): a Windows driver for the NPU. Llama 3.2 1B decodes at about 16 tokens a second, 89% of the same model on Linux.
 - [maskrom-studio](https://github.com/gahingwoo/maskrom-studio): a desktop app that installs Windows or Armbian, updates the UEFI firmware and writes images over MaskROM.
 
