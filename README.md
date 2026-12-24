@@ -35,7 +35,7 @@ Merged:
 
 In review:
 
-- RK3576 NPU support for the rocket driver, now at v19 (7 patches). Reviewed-by tags from Heiko Stuebner, Krzysztof Kozlowski, Daniel Drake and Igor Paunovic, an Acked-by from Conor Dooley, and a Tested-by from Sidong Yang on RK3588.
+- RK3576 NPU support for the rocket driver, now at v19 (7 patches). Reviewed-by tags from Heiko Stuebner, Krzysztof Kozlowski, Daniel Drake and Igor Paunovic, and Tested-by tags from Sidong Yang on RK3588.
 - [OP-TEE #7841](https://github.com/OP-TEE/optee_os/pull/7841): OTP-based hardware unique key and the RK3576 hardware random number generator. A bot closed it as stale; I have asked for it to be reopened.
 
 ## Other projects
