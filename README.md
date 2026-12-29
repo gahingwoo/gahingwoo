@@ -5,13 +5,13 @@ I make Rockchip boards run mainline Linux and Windows: the UEFI firmware, the dr
 Three things to look at first:
 
 - **Windows on Arm for Rockchip boards**: my firmware and drivers install Windows 11 on three RK3576 boards, the RK3566 TaishanPi 1M and the RK3588 TaishanPi 4M, with a GPU driver of my own ([evidence](https://gahingwoo.com/evidence/#windows-on-arm)).
-- **Mainline Linux**: nine commits in mainline since v7.3-rc1, and Armbian board maintainer for the ArmSoM CM5-IO and the TaishanPi 3M ([evidence](https://gahingwoo.com/evidence/#mainline-linux)).
-- **The RK3576 NPU**: brought up on the mainline rocket driver; PATCH v19 in review, three fixes in v7.4-rc4 ([evidence](https://gahingwoo.com/evidence/#npu-series)).
+- **Mainline Linux**: fourteen commits in mainline since v7.3-rc1, five of them in the stable kernels too, and Armbian board maintainer for the ArmSoM CM5-IO and the TaishanPi 3M ([evidence](https://gahingwoo.com/evidence/#mainline-linux)).
+- **The RK3576 NPU**: brought up on the mainline rocket driver; PATCH v19 in review, the power-domain patches and three driver fixes in mainline ([evidence](https://gahingwoo.com/evidence/#npu-series)).
 
 ## Windows on Arm for Rockchip boards
 
-- [edk2-rk3576](https://github.com/gahingwoo/edk2-rk3576): UEFI firmware for the JLCLab (LCKFB) TaishanPi 3M, ArmSoM CM5-IO and Radxa ROCK 4D. It boots Linux on all three, Windows 11 and Windows 10 on the TaishanPi 3M and CM5-IO, and Windows 11 on the ROCK 4D. The current release is [0.7.2](https://github.com/gahingwoo/edk2-rk3576/releases/tag/0.7.2), with a start list for Windows and Armbian on one board, and on the TaishanPi 3M monitors on USB-C and a USB disk mode. The TaishanPi 4M (RK3588) has its firmware in [my edk2-rk3588 fork](https://github.com/gahingwoo/edk2-rk3588/releases/latest). The TaishanPi 1M (RK3566) runs Windows 11 on my [quartz64_uefi](https://github.com/gahingwoo/quartz64_uefi) build ([how](https://github.com/gahingwoo/woa-rockchip/blob/main/docs/boards/tspi1m-windows.md)).
-- [woa-rockchip](https://github.com/gahingwoo/woa-rockchip): Windows 10 and 11 drivers (eMMC, SD, NVMe, USB, Ethernet, Wi-Fi, Bluetooth, audio, GPIO, video decoder) and a WinPE installer. The current release is [0.9.1](https://github.com/gahingwoo/woa-rockchip/releases/tag/0.9.1).
+- [edk2-rk3576](https://github.com/gahingwoo/edk2-rk3576): UEFI firmware for the JLCLab (LCKFB) TaishanPi 3M, ArmSoM CM5-IO and Radxa ROCK 4D. It boots Linux on all three, Windows 11 and Windows 10 on the TaishanPi 3M and CM5-IO, and Windows 11 on the ROCK 4D. The current release is [0.7.3](https://github.com/gahingwoo/edk2-rk3576/releases/tag/0.7.3), with a start list for Windows and Armbian on one board, and on the TaishanPi 3M monitors on USB-C and a USB disk mode. The TaishanPi 4M (RK3588) has its firmware in [my edk2-rk3588 fork](https://github.com/gahingwoo/edk2-rk3588/releases/latest). The TaishanPi 1M (RK3566) runs Windows 11 on my [quartz64_uefi](https://github.com/gahingwoo/quartz64_uefi) build ([how](https://github.com/gahingwoo/woa-rockchip/blob/main/docs/boards/tspi1m-windows.md)).
+- [woa-rockchip](https://github.com/gahingwoo/woa-rockchip): Windows 10 and 11 drivers (eMMC, SD, NVMe, USB, Ethernet, Wi-Fi, Bluetooth, audio, GPIO, video decoder) and a WinPE installer. The current release is [0.9.2](https://github.com/gahingwoo/woa-rockchip/releases/tag/0.9.2).
 - [rockchip-tools](https://github.com/gahingwoo/rockchip-tools): a native Windows app for these boards, with updates, a desktop monitor and SSH setup.
 - [wddm-mali](https://github.com/gahingwoo/wddm-mali): a WDDM 2.0 GPU driver for the RK3588 (Mali-G610) and the RK3576 and RK3566 (Mali-G52), with Mesa Panfrost as the user-mode driver. Direct3D 11 up to feature level 10_1, OpenGL 3.1, and hardware video decode in Edge and Chrome on the RK3576 and RK3588. On the RK3588 (TaishanPi 4M, Windows 11 26H2) FurMark runs without GPU resets, about 3.3 times the RK3576's score. Issues and pull requests for other RK3588 boards are welcome.
 - [woa-rockchip-npu](https://github.com/gahingwoo/woa-rockchip-npu): a Windows driver for the NPU. Llama 3.2 1B decodes at about 16 tokens a second, 89% of the same model on Linux.
@@ -27,8 +27,10 @@ Three things to look at first:
 Merged:
 
 - Linux 7.3: two Rockchip IOMMU fixes, the ArmSoM CM5 and CM5-IO devicetree and bindings, and a Motorcomm PHY reference clock fix.
-- Linux 7.4-rc: a CM5-IO devicetree comment fix, and three rocket driver fixes from my RK3576 NPU series.
-- Rockchip power domain fixes for the RK3576 NPU, applied by Ulf Hansson to his fixes and next branches.
+- Linux 7.4: a CM5-IO devicetree comment fix, three rocket driver fixes from my RK3576 NPU series, and a Rockchip power domain fix for a hang at start.
+- After 7.4: two more power domain patches for the RK3576 NPU, and USB-C VBUS and Bluetooth for the ArmSoM CM5 boards.
+- Stable kernels: the three rocket fixes and the power domain fix in 6.18 and 7.3, and an IOMMU fix in every long-term series from 5.10 to 6.18.
+- Authored the fix for [CVE-2026-157559](https://nvd.nist.gov/vuln/detail/CVE-2026-157559) in the Linux kernel's rocket NPU driver.
 - [Trusted Firmware-A](https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/51089): drops a redundant RK3576 GIC build override.
 - [OP-TEE #7821](https://github.com/OP-TEE/optee_os/pull/7821): RK3576 platform support.
 - Armbian: an edge kernel with mainline U-Boot for the CM5-IO, the NPU on the CM5-IO and ROCK 4D, the TaishanPi 3M as a new board, and the RK3566 NPU for the TaishanPi 1M ([build #11860](https://github.com/armbian/build/pull/11860)), on by default in its edge images ([build #11947](https://github.com/armbian/build/pull/11947)).
